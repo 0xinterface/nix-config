@@ -3,6 +3,10 @@ set positional-arguments
 default:
   @just --list
 
+# Update flake inputs; pass names to update only those (e.g. `just update nixpkgs`)
+update *inputs:
+  nix flake update {{inputs}}
+
 deploy *args:
   #!/usr/bin/env sh
   set -eu

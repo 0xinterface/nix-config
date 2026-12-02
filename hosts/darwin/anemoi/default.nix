@@ -36,7 +36,7 @@
       "helium-browser"
       "little-snitch"
       "mullvad-vpn"
-      "raycast"
+      "tinycast"
       "secretive"
       "tableplus"
       "zed"

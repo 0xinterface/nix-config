@@ -20,6 +20,7 @@
     nixd
     nil
     talosctl
+    lazygit
   ] ++ [ 
     inputs.herdr.packages.${system}.default
     inputs.concord.packages.${system}.default

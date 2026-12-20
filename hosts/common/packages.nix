@@ -14,7 +14,6 @@ in
     nerd-fonts.bitstream-vera-sans-mono
   ];
   environment.systemPackages = with pkgs; [
-    _1password-cli
     gnupg
     age
     just
@@ -22,17 +21,14 @@ in
     fish
     bat
     btop
-    ansible
     gping
     fastfetch # fancy system + hardware info
     iperf
     sops
-    vault
     yubikey-manager
     neovim
     eza
     tree
-    terraform
     dust # better du alternative
     ripgrep
     # zbar
@@ -67,6 +63,10 @@ in
     iputils
     libuuid # `uuidgen` (already pre-installed on mac)
   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    _1password-cli
+    ansible
     iproute2mac
+    terraform
+    vault
   ];
 }

@@ -86,5 +86,5 @@ deploy *args:
       --ask-sudo-password \
       boot
   else
-    exec nix run github:serokell/deploy-rs -- "#${hostname}.system"
+    exec nix run --inputs-from . nixpkgs#deploy-rs -- "#${hostname}.system"
   fi

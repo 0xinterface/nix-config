@@ -60,6 +60,17 @@
         "workstation"
       ];
       libx = import ./lib { inherit inputs outputs stateVersion; };
+      system = "x86_64-linux";
+      pkgs = import nixpkgs { inherit system; };
+      # The deploy-rs flake only supplies `lib` here. Its own package compiles
+      # Rust from source, so the binaries come from nixpkgs and the binary cache.
+      deployPkgs = import nixpkgs {
+        inherit system;
+        overlays = [
+          deploy-rs.overlays.default
+          (final: super: { deploy-rs = { inherit (pkgs) deploy-rs; lib = super.deploy-rs.lib; }; })
+        ];
+      };
     in {
       # nix build --extra-experimental-features 'nix-command flakes' .#darwinConfigurations.${hostname}.system
       # ./result/sw/bin/darwin-rebuild switch --flake .
@@ -78,7 +89,7 @@
         }) nixosHosts
       );
 
-      # nix run github:serokell/deploy-rs -- ".#{hostname}.system"
+      # nix run --inputs-from . nixpkgs#deploy-rs -- ".#{hostname}.system"
       deploy.nodes = builtins.listToAttrs (
         builtins.map (hostname: {
           name = hostname;
@@ -89,7 +100,7 @@
             interactiveSudo = true;
             profiles.system = {
               user = "root";
-              path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.${hostname};
+              path = deployPkgs.deploy-rs.lib.activate.nixos self.nixosConfigurations.${hostname};
             };
           };
         }) nixosHosts

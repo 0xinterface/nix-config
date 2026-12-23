@@ -41,6 +41,7 @@
       "secretive"
       "tableplus"
       "zed"
+      "hiddenbar"
     ];
 
     masApps = {};
